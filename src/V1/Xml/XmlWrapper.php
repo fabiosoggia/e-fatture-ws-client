@@ -295,7 +295,7 @@ class XmlWrapper
             throw new EFattureWsClientException($m);
         }
 
-        $node->nodeValue = \htmlspecialchars(\trim($value));
+        $node->nodeValue = \htmlspecialchars(\trim($value), ENT_COMPAT | ENT_HTML401);
         return $this;
     }
 

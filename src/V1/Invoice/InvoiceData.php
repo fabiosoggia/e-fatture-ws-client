@@ -259,7 +259,7 @@ class InvoiceData extends XmlWrapper
     {
         $formatoTrasmissione = $this->get("/FatturaElettronicaHeader/DatiTrasmissione/FormatoTrasmissione");
 
-        return \strtoupper($formatoTrasmissione);
+        return \strtoupper((string) $formatoTrasmissione);
     }
 
     public function getVersione()

@@ -15,7 +15,7 @@ class VFPR12DatesValidator implements XmlWrapperValidator {
     private $month;
     private $day;
 
-    public function __construct(DateTime $date = null) {
+    public function __construct(?DateTime $date = null) {
         if ($date === null) {
             $date = new DateTime("now");
         }

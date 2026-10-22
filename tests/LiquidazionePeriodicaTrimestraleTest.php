@@ -182,7 +182,7 @@ class LiquidazionePeriodicaTrimestraleTest extends TestCase
         $errors = $builder->getErrors();
 
         $this->assertArrayHasKey(ErrorCodes::IVP18_00002, $errors);
-        $this->assertContains("identificativo", $errors[ErrorCodes::IVP18_00002]);
+        $this->assertStringContainsString("identificativo", $errors[ErrorCodes::IVP18_00002]);
     }
 
     public function testValidazioneCodiceFornituraErrato()

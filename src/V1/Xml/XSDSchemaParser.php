@@ -5,7 +5,6 @@ namespace CloudFinance\EFattureWsClient\V1\Xml;
 use \DOMDocument;
 use \DOMXPath;
 
-
 // Example:
 //
 // $outputFilePath = __DIR__ . "/../../../resources/output.csv";
@@ -28,6 +27,7 @@ class XSDSchemaParser {
     private $simpleTypes;
     private $attributesHeaders;
     private $complexTypesArray;
+    private $values = [];
 
     public function __construct($xsdPath) {
         $this->xsdPath = $xsdPath;
@@ -180,7 +180,7 @@ class XSDSchemaParser {
         return [ $this->attributesHeaders ];
     }
 
-    public function getRows(Type $var = null)
+    public function getRows()
     {
         return $this->values;
     }
@@ -188,10 +188,10 @@ class XSDSchemaParser {
     public function toCSVFile($resource)
     {
         foreach ($this->getHeaders() as $header) {
-            fputcsv($resource, $header, ";");
+            fputcsv($resource, $header, ";", "\"", "\\");
         }
         foreach ($this->getRows() as $row) {
-            fputcsv($resource, $row, ";");
+            fputcsv($resource, $row, ";", "\"", "\\");
         }
     }
 }

@@ -13,8 +13,8 @@ class ApiResponseException extends \GuzzleHttp\Exception\RequestException implem
         $errorCode,
         $errorMessage,
         RequestInterface $request,
-        ResponseInterface $response = null,
-        Exception $previous = null,
+        ?ResponseInterface $response = null,
+        ?Exception $previous = null,
         array $handlerContext = []
     ) {
         parent::__construct($errorMessage, $request, $response, $previous, $handlerContext);
