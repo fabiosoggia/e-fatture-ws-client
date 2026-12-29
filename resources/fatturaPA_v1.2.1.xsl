@@ -371,6 +371,12 @@
 																	<xsl:when test="$RF='RF19'">
 																		(Regime forfettario)
 																	</xsl:when>
+																	<xsl:when test="$RF='RF20'">
+																		(Regime transfrontaliero di Franchigia IVA (Direttiva UE 2020/285))
+																	</xsl:when>
+																	<xsl:when test="$RF='RF21'">
+																		(Regime forfetario di cui all'art. 86 del D.Lgs. 117/2017)
+																	</xsl:when>
 																	<xsl:when test="$RF='RF18'">
 																		(altro)
 																	</xsl:when>

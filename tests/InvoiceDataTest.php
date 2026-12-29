@@ -298,7 +298,33 @@ class InvoiceDataTest extends TestCase
 
     public function testFormatoValid()
     {
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>
+        $invoice = InvoiceData::loadXML($this->validFormatoXml());
+        $this->assertNull(
+            $invoice->validate()
+        );
+    }
+
+    /**
+     * RF21 (regime forfetario art. 86 D.Lgs. 117/2017) introdotto con le specifiche 1.10.
+     */
+    public function testRegimeFiscaleRF21Valid()
+    {
+        $invoice = InvoiceData::loadXML($this->validFormatoXml('RF21'));
+        $this->assertNull(
+            $invoice->validate()
+        );
+    }
+
+    public function testRegimeFiscaleInvalid()
+    {
+        $this->expectException(InvalidXml::class);
+        $invoice = InvoiceData::loadXML($this->validFormatoXml('RF22'));
+        $invoice->validate();
+    }
+
+    private function validFormatoXml(string $regimeFiscale = 'RF01'): string
+    {
+        return '<?xml version="1.0" encoding="UTF-8"?>
             <p:FatturaElettronica xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" versione="FPR12" SistemaEmittente="SISTEMTEST">
                 <FatturaElettronicaHeader>
                     <DatiTrasmissione>
@@ -325,7 +351,7 @@ class InvoiceDataTest extends TestCase
                             <Anagrafica>
                                 <Denominazione>Cedente prestatore</Denominazione>
                             </Anagrafica>
-                            <RegimeFiscale>RF01</RegimeFiscale>
+                            <RegimeFiscale>' . $regimeFiscale . '</RegimeFiscale>
                         </DatiAnagrafici>
                         <Sede>
                             <Indirizzo>Via Roma</Indirizzo>
@@ -423,9 +449,5 @@ class InvoiceDataTest extends TestCase
                     </DatiBeniServizi>
                 </FatturaElettronicaBody>
             </p:FatturaElettronica>';
-        $invoice = InvoiceData::loadXML($xml);
-        $this->assertNull(
-            $invoice->validate()
-        );
     }
 }
